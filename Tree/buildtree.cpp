@@ -73,11 +73,80 @@ void LevelOrderTraversal(Node* r){
     }
 }
 
+int height (Node* r){
+    if (r==NULL)
+    {
+        return 0;
+
+    }
+    int Lfthight= height(r->left);
+    int Rgthight=height(r->right);
+    int TotalHight = max(Lfthight,Rgthight)+1;
+    return TotalHight;
+}
+
+
+
+
+int DiametersOfTree(Node* r){
+    if (r==NULL){
+        return 0;
+    }
+    int CurretHegit = height(r->right)+height(r->left)+1;
+    int LeftHegit = DiametersOfTree(r->left); 
+    int RghtHight = DiametersOfTree(r->right);
+    int Diemeter = max(CurretHegit,max(LeftHegit,RghtHight));
+    
+    
+    return Diemeter;
+}
+
+// int Diameter(Node* root){
+//     int r= RadiusOfTree(root);
+//     return r*r;
+// }
+
+
+int TotalNodes (Node* r){
+    if (r==NULL)
+    {
+        return 0;
+
+    }
+    int Lfthight= TotalNodes(r->left);
+    cout<<Lfthight <<endl;
+    int Rgthight= TotalNodes(r->right);
+    cout<<Rgthight <<endl ;
+    int TotalHight = (Lfthight+Rgthight)+1;
+    return TotalHight;
+}
+static int total=0;
+
+
+int SumOfNodes (Node* r){
+    if (r==NULL)
+    {
+        return 0;
+
+    }
+    int currnt = r->data;
+    int LftVal= SumOfNodes(r->right);
+    int Rgtval= SumOfNodes(r->left);
+    int total= currnt+LftVal+Rgtval;
+    return total;
+}
+
 int main (){
     vector<int> nodes = {1,2,4,-1,-1,5,-1,-1,3,-1,6,-1,-1};
     Node* root = buildTree(nodes);
     // Tree_Traversal(root);
 
-    LevelOrderTraversal(root);
+    // LevelOrderTraversal(root);
+    // cout<<endl;
+    // cout<<height(root)<<endl;
+    // cout<<TotalNodes(root);
+    // cout<<SumOfNodes(root);
+    cout<<DiametersOfTree(root)<<endl;
+    // cout<<Diameter(root);
     return 0;
 }
